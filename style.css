@@ -60,6 +60,10 @@ img { image-rendering: pixelated; }
 .btn-discord { border-image-source: url("img/kit/btn_discord.png"); }
 .btn-discord:hover { border-image-source: url("img/kit/btn_discord_hover.png"); }
 .btn-discord:active { border-image-source: url("img/kit/btn_discord_pressed.png"); }
+/* closed period (site.js downloadsOpen false): the download buttons stay, greyed out, "Opens at release" */
+.btn-closed, .btn-closed:hover, .btn-closed:active { border-image-source: url("img/kit/btn_blue.png"); filter: grayscale(0.5); opacity: 0.85; }
+/* one page, two states: html.dl-open (set by main.js) shows the "open" texts, otherwise the "closed" ones */
+html:not(.dl-open) [data-when="open"], html.dl-open [data-when="closed"] { display: none; }
 
 /* the gold game window (margins 16 16 17 17) */
 .panel {
@@ -111,8 +115,19 @@ img { image-rendering: pixelated; }
   text-shadow: 0 3px 0 rgba(30, 40, 80, 0.6), 0 0 14px rgba(30, 40, 80, 0.4);
 }
 .hero-tag { font-size: 1.6rem; }
-.hero-dl-title { font-size: 1.15rem; margin-top: 1em; }
-.hero-note { font-size: 0.95rem; }
+.hero-dl-title { font-size: 1.15rem; margin-top: 0.8em; }
+.hero-note { font-size: 1.05rem; }
+.hero-discord-line {
+  color: #fff; font-weight: 800; font-size: 1rem; margin: 0 1em;
+  text-shadow: 0 3px 0 rgba(30, 40, 80, 0.6), 0 0 14px rgba(30, 40, 80, 0.4);
+}
+/* the big Discord button: the kit's Discord button art, an icon + a label */
+.btn-hero-discord {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.45em;
+  font-size: 1.45rem; padding: 0 0.8em; margin-top: 0.5em;
+}
+.btn-hero-discord svg { width: 30px; height: 30px; fill: #fff; filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.3)); flex: none; }
+.btn-hero-discord svg .eye { fill: #4651d8; }
 .platforms { display: flex; gap: 0.8rem; margin: 0.4em; }
 .platform {
   display: flex; flex-direction: column; align-items: center; gap: 0.2em;
@@ -127,6 +142,9 @@ img { image-rendering: pixelated; }
 .platform:active { border-image-source: url("img/kit/btn_orange_pressed.png"); }
 .platform svg { width: 48px; height: 48px; fill: #fff; filter: drop-shadow(0 3px 0 rgba(0, 0, 0, 0.3)); }
 .platform svg .eye { fill: #e8822e; }
+/* closed period: the platform tiles shrink to a compact row (they lead to the "Opens at release" panels) */
+html:not(.dl-open) .platform { flex-direction: row; width: auto; padding: 0.15rem 0.5rem; font-size: 0.95rem; }
+html:not(.dl-open) .platform svg { width: 24px; height: 24px; }
 
 .walkers { position: absolute; left: 0; right: 0; bottom: calc(var(--art) * 22px); height: calc(var(--art) * 64px); z-index: 2; pointer-events: none; }
 .walker {
@@ -231,7 +249,7 @@ main { background: var(--paper); }
   .platform { width: 6.2rem; }
 }
 
-/* ── phones (Leevi 2026-11-26: "make it support mobile") ─────────────────────────────────────────────────────── */
+/* ── phones (dev 2026-11-26: "make it support mobile") ─────────────────────────────────────────────────────── */
 @media (max-width: 560px) {
   /* nav: small kit buttons that always fit; the small logo only on the plank bar */
   .nav { padding: 6px 8px; }
@@ -246,6 +264,12 @@ main { background: var(--paper); }
   .hero-dl-title { margin-top: 0.8em; }
   .platform { width: 6.4rem; padding: 0.5rem 0.3rem 0.4rem; border-width: 9px 10px 10px 9px; }
   .platform svg { width: 40px; height: 40px; }
+  html:not(.dl-open) .platform { width: auto; padding: 0.1rem 0.4rem; }
+  html:not(.dl-open) .platform svg { width: 22px; height: 22px; }
+  .btn-hero-discord { font-size: 1.2rem; }
+  .btn-hero-discord svg { width: 24px; height: 24px; }
+  .hero-note { font-size: 0.95rem; }
+  .hero-discord-line { font-size: 0.92rem; }
   /* text */
   .row { padding: 2rem 1rem; }
   .row h2 { font-size: 1.7rem; }
@@ -265,5 +289,6 @@ main { background: var(--paper); }
   .nav-links { gap: 2px; }
   .btn-nav { font-size: 0.72rem; padding: 0 2px; }
   .nav { padding: 6px 4px; }
+  .hero-note { font-size: 0.85rem; }   /* the status line stays on one line */
 }
 }

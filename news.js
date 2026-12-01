@@ -2,6 +2,20 @@
 // Body: paragraphs separated by a blank line, lines starting with "- " become a list.
 const NEWS = [
   {
+    date: "2026-12-01",
+    title: "The beta has ended",
+    image: "farm",
+    body: `The Pixore Beta is over. A huge thank you to everyone who played, built, farmed and reported bugs. You helped the game a lot!
+
+What's next: I'm working on the full release. Beta progress will be wiped, so everyone starts fresh on release day. The downloads open again right here at release.
+
+- Invite Contest: the top 3 inviters at release win an exclusive item
+- Everyone who joins the Discord before release gets the OG role
+- The release date is revealed when the Discord hits 100 members
+
+Join the Discord to hear the release date first. See you there!`,
+  },
+  {
     date: "2026-11-26",
     title: "Pixore is coming to Android!",
     image: "build",

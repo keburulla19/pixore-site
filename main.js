@@ -15,9 +15,21 @@
   // social buttons without a link yet stay hidden
   document.querySelectorAll(".social").forEach((a) => { if (!links[a.dataset.link]) a.style.display = "none"; });
 
-  // before the launch the download buttons count down instead of downloading; at the launch they switch by themselves
-  const launch = SITE.launch ? new Date(SITE.launch).getTime() : 0;
+  // the download state (SITE.downloadsOpen): closed = the buttons stay visible, greyed, "Opens at release", no link.
+  // data-when="open"/"closed" texts are swapped by the dl-open class (style.css), so one flag flips the whole page.
+  const open = !!SITE.downloadsOpen;
+  root.classList.toggle("dl-open", open);
   const dlButtons = [...document.querySelectorAll('[data-link="windows-file"], [data-link="android-file"]')];
+  if (!open) {
+    dlButtons.forEach((b) => {
+      b.textContent = "Opens at release";
+      b.removeAttribute("href");
+      b.setAttribute("aria-disabled", "true");
+      b.classList.add("btn-wait", "btn-closed");
+    });
+  }
+  // before the launch the download buttons count down instead of downloading; at the launch they switch by themselves
+  const launch = open && SITE.launch ? new Date(SITE.launch).getTime() : 0;
   const label = dlButtons.map((b) => b.textContent);
   function countdown() {
     const left = launch - Date.now();
@@ -32,7 +44,8 @@
     setTimeout(countdown, 1000);
   }
   if (launch) countdown();
-  const texts = { version: SITE.version, "windows-size": SITE.windows.size, "android-size": SITE.android.size };
+  const texts = { version: SITE.version };
+  if (open) Object.assign(texts, { "windows-size": SITE.windows.size, "android-size": SITE.android.size });
   document.querySelectorAll("[data-text]").forEach((el) => { if (texts[el.dataset.text]) el.textContent = texts[el.dataset.text]; });
 
   // ── the hero: integer scale, layer strips, parallax ───────────────────────────────────────────────────────────
@@ -43,7 +56,7 @@
 
   function fit() {
     const vw = root.clientWidth;
-    // compact: the biggest whole scale where the hero is at most ~85% of the window tall (Leevi 2026-11-26: it was
+    // compact: the biggest whole scale where the hero is at most ~85% of the window tall (dev 2026-11-26: it was
     // too tall); the mirrored layer strips fill any width
     const vh = window.innerHeight;
     k = Math.max(vw < 560 ? 1 : 2, Math.min(4, Math.floor((vh * 0.85) / H)));
@@ -69,7 +82,7 @@
   window.addEventListener("resize", fit);
   fit();
 
-  // clouds drift smoothly (4 art px a second), sub-pixel like the game menu's smooth cloud shader (Leevi 2026-11-26:
+  // clouds drift smoothly (4 art px a second), sub-pixel like the game menu's smooth cloud shader (dev 2026-11-26:
   // whole-pixel steps looked like snapping)
   const clouds = document.querySelector(".layer-clouds");
   let cloudX = 0, last = performance.now();

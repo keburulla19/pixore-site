@@ -79,7 +79,7 @@
     const hr = hero.getBoundingClientRect();
     const ox = r.left - hr.left;
     const oy = r.top - hr.top;
-    // POOF (Leevi 2026-11-26: "less pixels, like a POOF!"): a few chunky bits of the character (every 4th pixel,
+    // POOF (dev 2026-11-26: "less pixels, like a POOF!"): a few chunky bits of the character (every 4th pixel,
     // 3 px chunks) pop out, plus a quick white smoke puff swelling from the middle
     if (data) {
       for (let py = 2; py < CH; py += 4) {

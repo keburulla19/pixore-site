@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pixore: a cozy sandbox pixel MMO</title>
-<meta name="description" content="Pixore is a free cozy sandbox pixel MMO. Build your own worlds, farm and crossbreed, fish, mine for gems and play together. Open beta on Windows and Android.">
+<meta name="description" content="Pixore is a free cozy sandbox pixel MMO. Build your own worlds, farm and crossbreed, fish, mine for gems and play together. Coming to Windows and Android: join the Discord for the release date.">
 <meta property="og:title" content="Pixore">
 <meta property="og:description" content="A free cozy sandbox pixel MMO: build, farm, fish and mine with friends. Windows + Android.">
 <meta property="og:image" content="img/shots/farm.png">
@@ -48,7 +48,14 @@
   <div class="hero-inner">
     <img class="hero-logo" src="img/menu/logo.png" alt="Pixore">
     <p class="hero-tag">A cozy sandbox pixel MMO</p>
-    <p class="hero-dl-title">Download now for:</p>
+    <p class="hero-note">Free to play &middot; <span data-text="version">Beta ended &middot; full release coming</span></p>
+    <a class="btn btn-discord btn-hero-discord" data-link="discord" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="2" width="2" height="1"/><rect x="7" y="2" width="2" height="1"/><rect x="2" y="3" width="8" height="1"/><rect x="1" y="4" width="10" height="4"/><rect x="2" y="8" width="8" height="1"/><rect x="2" y="9" width="2" height="1"/><rect x="8" y="9" width="2" height="1"/><rect x="3" y="5" width="2" height="2" class="eye"/><rect x="7" y="5" width="2" height="2" class="eye"/></svg>
+      <span>Join the Discord</span>
+    </a>
+    <p class="hero-discord-line">Get the release date first + the OG role</p>
+    <p class="hero-dl-title" data-when="open">Download now for:</p>
+    <p class="hero-dl-title" data-when="closed">Opens at release on:</p>
     <div class="platforms">
       <a class="platform" data-link="windows" href="#download" title="Windows">
         <svg viewBox="0 0 12 12" shape-rendering="crispEdges"><rect x="1" y="1" width="4" height="4"/><rect x="7" y="1" width="4" height="4"/><rect x="1" y="7" width="4" height="4"/><rect x="7" y="7" width="4" height="4"/></svg>
@@ -59,7 +66,6 @@
         <span>Android</span>
       </a>
     </div>
-    <p class="hero-note">Free to play &middot; <span data-text="version">Open beta</span></p>
   </div>
 </header>
 
@@ -116,7 +122,8 @@
   <section class="section section-alt reveal" id="download">
     <h2 class="section-title">Download Pixore</h2>
     <p class="section-lead">Pixore is free. One account works on both, and phone and PC players play together.</p>
-    <p class="section-lead launch-note">The beta opens <b>Friday 27 November at 16:00</b> (Finnish time). The downloads unlock right here, automatically.</p>
+    <p class="section-lead" data-when="closed">The beta has ended. The downloads open again right here at the full release. Join the Discord to hear the date first.</p>
+    <p class="center" data-when="closed"><a class="btn btn-discord" data-link="discord" href="#" target="_blank" rel="noopener">Join the Discord</a></p>
     <div class="downloads">
       <div class="panel">
         <h3>Windows</h3>
@@ -139,7 +146,8 @@
         <p class="small" data-text="android-size"></p>
       </div>
     </div>
-    <p class="small center">Beta: expect bugs and changes. Progress will most likely be wiped when the beta ends.</p>
+    <p class="small center" data-when="closed">Thank you to everyone who played the beta! Beta progress will be wiped, so everyone starts fresh at release.</p>
+    <p class="small center" data-when="open">Found a bug? Report it in game or on the Discord.</p>
   </section>
 </main>
 
