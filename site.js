@@ -8,7 +8,7 @@ const DISCORD_INVITE = "e6SZVaaHyZ";   // Barnaby source "site"
 const SITE = {
   // ONE flag for the download state. false = closed period (beta ended): the download buttons stay visible but say
   // "Opens at release" and link nowhere. true = the downloads are live again (also flips every data-when text).
-  downloadsOpen: false,
+  downloadsOpen: true,
   repo: "keburulla19/pixore-site",            // the public site repo: downloads = its latest release (publish_site.sh)
   discord: "https://discord.gg/" + DISCORD_INVITE,
   // social pages (footer "Follow Pixore"): a button shows only once its link is filled in
